@@ -59,12 +59,22 @@ app.get('/api/movie/:id', async (req, res) => {
   const movie = await movieModel.findById(req.params.id);
   res.send(movie);
 });
+// Updates server.js to handle DELETE requests using app.Delete function
+app.delete('/api/movie/:id', async (req, res) => {
+
+    console.log('Deleting movie with ID:', req.params.id);
+    const movie = await movieModel.findByIdAndDelete(req.params.id);
+    res.status(200).send({ message: "Movie deleted successfully", movie });
+
+});
+
 
 app.put('/api/movie/:id', async (req, res) => {
   const { title, year, poster } = req.body;
   const updatedMovie = await movieModel.findByIdAndUpdate(req.params.id, { title, year, poster }, { new: true });
   res.json(updatedMovie);
 });
+
 
 app.listen(port, () => {
   console.log(`Server is running on http://localhost:${port}`);
